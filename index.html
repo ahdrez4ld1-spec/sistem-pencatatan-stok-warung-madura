@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StokMadura - Sistem Kasir Warung</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-store"></i> StokMadura</h1>
+        <nav>
+            <button class="nav-btn active" data-view="dashboard-view"><i class="fas fa-home"></i> Dasbor</button>
+            <button class="nav-btn" data-view="pos-view"><i class="fas fa-cash-register"></i> Kasir</button>
+            <button class="nav-btn" data-view="stock-view"><i class="fas fa-boxes"></i> Stok Barang</button>
+            <button class="nav-btn" data-view="reports-view"><i class="fas fa-chart-line"></i> Laporan</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-card active">
+            <div class="card-header">
+                <h2>Dasbor</h2>
+            </div>
+            <div class="card-body">
+                <div class="summary-cards">
+                    <div class="card"><h3>Total Transaksi</h3><p id="total-transactions">0</p></div>
+                    <div class="card"><h3>Total Omset</h3><p id="total-revenue">Rp 0</p></div>
+                    <div class="card"><h3>Total Untung</h3><p id="total-profit">Rp 0</p></div>
+                </div>
+                <div class="chart-section">
+                    <h3>5 Produk Terlaris Hari Ini</h3>
+                    <div id="dashboard-chart-container">
+                        <div class="chart-bars" id="dashboard-chart-bars"></div>
+                        <div class="chart-labels" id="dashboard-chart-labels"></div>
+                    </div>
+                </div>
+                <div class="alerts-section">
+                    <h3>Peringatan Stok Habis</h3>
+                    <div id="low-stock-list"><p>Tidak ada stok yang menipis.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POS VIEW -->
+        <section id="pos-view" class="view-card">
+            <div class="card-header">
+                <h2>Kasir</h2>
+            </div>
+            <div class="card-body">
+                <div class="pos-container">
+                    <div class="pos-product-search">
+                        <input type="text" id="product-search" placeholder="Cari nama barang...">
+                        <div id="search-results"></div>
+                    </div>
+                    <div class="pos-cart">
+                        <h3>Keranjang Belanja</h3>
+                        <div id="cart-items"><p>Keranjang masih kosong.</p></div>
+                        <div class="cart-summary">
+                            <h4>Total: <span id="cart-total">Rp 0</span></h4>
+                            <button id="checkout-btn" class="btn-primary"><i class="fas fa-credit-card"></i> Bayar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STOCK VIEW -->
+        <section id="stock-view" class="view-card">
+            <div class="card-header">
+                <h2>Manajemen Stok Barang</h2>
+                <button id="add-product-btn" class="btn-primary"><i class="fas fa-plus"></i> Tambah Barang</button>
+            </div>
+            <div class="card-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Barang</th>
+                            <th>Harga Beli</th>
+                            <th>Harga Jual</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-table-body">
+                        <!-- Produk akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REPORTS VIEW -->
+        <section id="reports-view" class="view-card">
+            <div class="card-header">
+                <h2>Laporan Penjualan</h2>
+            </div>
+            <div class="card-body">
+                <div class="report-controls">
+                    <label for="report-start-date">Dari Tanggal:</label>
+                    <input type="date" id="report-start-date">
+                    <label for="report-end-date">Sampai Tanggal:</label>
+                    <input type="date" id="report-end-date">
+                </div>
+                <div id="report-content">
+                    <p>Silakan pilih rentang tanggal untuk melihat laporan.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal untuk Tambah/Edit Produk -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title">Tambah Barang Baru</h3>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label for="product-name">Nama Barang</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-buy-price">Harga Beli (Modal)</label>
+                    <input type="number" id="product-buy-price" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-sell-price">Harga Jual</label>
+                    <input type="number" id="product-sell-price" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-stock">Stok</label>
+                    <input type="number" id="product-stock" required>
+                </div>
+                <button type="submit" class="btn-primary">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
